@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>General Management · AR Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--green:#235057;--green2:#2f6b73;--orange:#F28840;--yellow:#FFC229;--lgreen:#60BF88;--cream:#F5F2EC;--ink:#1c2b2b;--muted:#7a8781;--card:#ffffff;--line:#e6dfd1;--red:#d9614f;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.45}
+.wrap{max-width:1160px;margin:0 auto;padding:22px}
+/* logo */
+.logo{display:flex;align-items:center;gap:11px}
+.mono{width:42px;height:42px;border-radius:11px;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-1px}
+.logo .wm{font-weight:800;font-size:17px;color:var(--green);letter-spacing:.3px;line-height:1}
+.logo .wm small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.htitle{text-align:right}
+.htitle h1{font-size:19px;font-weight:700;color:var(--green)}
+.role{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 10px;border-radius:20px}
+.role.growth{background:var(--lgreen);color:#0e3d2a}.role.ceo{background:var(--green)}.role.operations{background:var(--orange)}.role.product{background:var(--yellow);color:#5a4300}
+a.logout{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:8px;margin-left:10px}
+a.logout:hover{color:var(--green);border-color:var(--green)}
+/* sections */
+.secttl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--green);margin:24px 0 14px}
+.secttl .bar{width:5px;height:20px;border-radius:3px;background:var(--orange)}
+.secttl small{font-weight:500;color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 1px 2px rgba(35,80,87,.04)}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi .v{font-size:25px;font-weight:800;color:var(--green);margin-top:6px;letter-spacing:-.5px}
+.kpi .d{font-size:12px;margin-top:5px;font-weight:600}
+.delta.up{color:#2e9e6b}.delta.down{color:var(--red)}.delta.flat{color:var(--muted)}
+.mtd{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
+.mtd .kpi .v{color:var(--orange)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(35,80,87,.04)}
+.card h3{font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px}
+.card h3 small{font-weight:500;color:var(--muted)}
+.chartbox{position:relative;height:250px}
+.insight{background:linear-gradient(135deg,#fff,#faf7f0);border:1px solid var(--line);border-left:4px solid var(--lgreen);border-radius:14px;padding:16px 18px;margin-top:18px}
+.insight h4{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--lgreen);margin-bottom:10px}
+.insight ul{margin:0;padding-left:0;list-style:none}
+.insight li{position:relative;padding-left:22px;margin-bottom:9px;font-size:13.5px;line-height:1.5}
+.insight li:last-child{margin-bottom:0}
+.insight li:before{content:'';position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.insight b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+th{text-align:right;padding:8px 9px;color:var(--muted);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 9px;text-align:right;border-bottom:1px solid #f0ebe0}
+tbody tr:hover{background:#faf7f0}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700}
+.pill.win{background:rgba(96,191,136,.2);color:#1f7a4f}.pill.watch{background:rgba(255,194,41,.25);color:#8a6b00}.pill.under{background:rgba(217,97,79,.18);color:var(--red)}
+.foot{color:var(--muted);font-size:11px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+.tablewrap{max-height:420px;overflow:auto}
+/* lock */
+#lock{display:none;position:fixed;inset:0;background:var(--cream);z-index:50;align-items:center;justify-content:center;flex-direction:column}
+.lockcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 32px;width:340px;text-align:center;box-shadow:0 8px 30px rgba(35,80,87,.10)}
+.lockcard .mono{margin:0 auto 16px;width:52px;height:52px;font-size:23px}
+.lockcard h2{font-size:16px;color:var(--green);font-weight:700;margin-bottom:4px}
+.lockcard p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.lockcard input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;outline:none;text-align:center}
+.lockcard input:focus{border-color:var(--green)}
+.lockcard button{width:100%;margin-top:11px;padding:11px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.lockcard button:hover{background:var(--green2)}
+#pwerr{display:none;color:var(--red);font-size:12px;margin-top:10px}
+.lockcard .hint{font-size:10.5px;color:var(--muted);margin-top:14px}
+#app{display:none}
+
+.annot{background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:12px 15px;margin-bottom:8px;font-size:13px;line-height:1.5}
+.annot b{color:var(--green)} .annot .warn{color:var(--red);font-weight:700}
+.sc .tgt{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:8px}
+.sc .goal{height:5px;border-radius:3px;background:#ece7db;margin-top:5px;overflow:hidden}
+.sc .goal>i{display:block;height:100%}
+.kpi.warn{border-color:var(--red);box-shadow:0 0 0 1px rgba(217,97,79,.12)}
+.wico{color:var(--red);font-weight:800;margin-left:4px}
+.kpi.ctx{background:#faf7f0}.kpi.ctx .v{font-size:20px;color:var(--green)}
+.msel{background:var(--card);color:var(--green);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600;font-family:inherit;outline:none;cursor:pointer}
+.msel:focus{border-color:var(--green)}
+.htitle .mrow{display:flex;align-items:center;gap:7px;justify-content:flex-end;margin-top:7px}
+.htitle .mrow label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+
+.cbar{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.cbar .nm{width:130px;font-size:12px;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .track{flex:1;background:#ece7db;border-radius:5px;height:16px;overflow:hidden}
+.cbar .track>i{display:block;height:100%;background:var(--green);border-radius:5px}
+.cbar .pc{width:46px;font-size:12px;font-weight:700;color:var(--green);text-align:right}
+.cbar .yo{width:86px;font-size:11px;font-weight:700;text-align:right}
+.cbar .yo.up{color:#2e9e6b}.cbar .yo.down{color:var(--red)}.cbar .yo.flat{color:var(--muted)}
+</style></head><body><div id="lock"><div class="lockcard"><div class="mono">ar</div><h2>Campaign Operations</h2><p>Campaign-level performance &amp; actions — restricted view.</p>
+<input id="pw" type="password" placeholder="Enter access word" autocomplete="off">
+<button id="pwbtn">Unlock dashboard</button><div id="pwerr">Incorrect access word for this dashboard.</div>
+<div class="hint">Restricted view · AR Digital</div></div></div><div id="app"><div class="wrap"><header class="top"><div class="logo"><div class="mono">ar</div><div class="wm">AR Digital<small>Ángeles Rodes</small></div></div><div class="htitle"><h1>Campaign Operations</h1><span class="role operations">OPERATIONS</span><div class="mrow"><label>Month</label><select id="monthSel" class="msel"></select></div></div></header>
+<div class="annot" id="annot"></div>
+<div class="secttl"><span class="bar"></span>Portfolio scorecard <small id="scSub"></small></div>
+<div class="kpis" id="scorecard"></div>
+<div class="secttl" style="font-size:12.5px;margin-top:18px"><span class="bar" style="background:var(--muted)"></span>Context <small>· raw totals (MoM)</small></div>
+<div class="kpis" id="context"></div>
+<div class="secttl"><span class="bar"></span>Trends &amp; composition <small id="trendSub"></small></div>
+<div class="g2">
+  <div class="card"><h3>Campaigns &amp; net ROI by month <small id="aSub"></small></h3><div class="chartbox"><canvas id="campRoi"></canvas></div></div>
+  <div class="card"><h3>Status split <small id="bSub"></small></h3><div class="chartbox"><canvas id="statusSplit"></canvas></div></div>
+</div>
+<div class="secttl"><span class="bar"></span>Year-to-Date <small id="mtdSub"></small></div>
+<div class="mtd" id="mtd"></div>
+<div class="card" style="margin-top:14px"><h3>Spend by status by month <small id="cSub"></small></h3><div class="chartbox"><canvas id="statusStack"></canvas></div></div>
+<div class="card" style="margin-top:14px"><h3>Top under-performers to action <small id="tableSub"></small></h3><div id="opsTable"></div></div>
+<div class="insight"><h4>What this means</h4><ul id="bullets"></ul></div><div class="foot"><a href="portal.html" style="color:var(--muted)">← All dashboards</a> · <b>AR Digital</b> · Campaign Operations · figures <b>USD</b>. Source: campaign analytics (2025 only) — <b>no prior-year (YoY) comparison</b>; MoM is the primary comparison. Status flags relative: Winner ≥ P75 net ROI, Under-performer ≤ P25. Targets illustrative. Access control client-side (demo).</div></div></div><script>
+const DATA={"monthsSel":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07"],"monthly":{"2025-01":{"camps":859,"win":230,"watch":400,"under":229,"spend":2121092,"rev":4321749,"conv":872983,"roi":1.038,"cac":2.43,"winSpend":609096,"watchSpend":987875,"underSpend":524121},"2025-02":{"camps":759,"win":190,"watch":388,"under":181,"spend":1958671,"rev":3917068,"conv":730725,"roi":1.0,"cac":2.68,"winSpend":479022,"watchSpend":994015,"underSpend":485634},"2025-03":{"camps":824,"win":211,"watch":403,"under":210,"spend":2163767,"rev":4355048,"conv":837286,"roi":1.013,"cac":2.58,"winSpend":571173,"watchSpend":1042589,"underSpend":550004},"2025-04":{"camps":865,"win":218,"watch":438,"under":209,"spend":2270412,"rev":4583818,"conv":924076,"roi":1.019,"cac":2.46,"winSpend":571171,"watchSpend":1146119,"underSpend":553123},"2025-05":{"camps":864,"win":219,"watch":432,"under":213,"spend":2250757,"rev":4533401,"conv":817599,"roi":1.014,"cac":2.75,"winSpend":583552,"watchSpend":1118859,"underSpend":548346},"2025-06":{"camps":841,"win":207,"watch":408,"under":226,"spend":2086429,"rev":4080667,"conv":863365,"roi":0.956,"cac":2.42,"winSpend":483400,"watchSpend":1013041,"underSpend":589987},"2025-07":{"camps":838,"win":229,"watch":407,"under":202,"spend":2138898,"rev":4239111,"conv":854471,"roi":0.982,"cac":2.5,"winSpend":550298,"watchSpend":1039405,"underSpend":549195}},"underTop":{"2025-01":[{"id":"CAMP08407","ch":"Search","day":"24","cost":4993,"rev":6832,"conv":767,"cac":6.51,"roi":0.37},{"id":"CAMP07473","ch":"Influencer","day":"10","cost":4975,"rev":5701,"conv":2413,"cac":2.06,"roi":0.15},{"id":"CAMP02421","ch":"Social","day":"20","cost":4975,"rev":5863,"conv":350,"cac":14.21,"roi":0.18},{"id":"CAMP07461","ch":"Search","day":"07","cost":4966,"rev":6232,"conv":2610,"cac":1.9,"roi":0.25},{"id":"CAMP03778","ch":"Email","day":"21","cost":4946,"rev":5837,"conv":1656,"cac":2.99,"roi":0.18},{"id":"CAMP09607","ch":"Influencer","day":"29","cost":4925,"rev":5116,"conv":725,"cac":6.79,"roi":0.04},{"id":"CAMP06170","ch":"Search","day":"16","cost":4898,"rev":5193,"conv":26,"cac":188.39,"roi":0.06},{"id":"CAMP00581","ch":"Search","day":"25","cost":4861,"rev":6280,"conv":910,"cac":5.34,"roi":0.29},{"id":"CAMP06198","ch":"Email","day":"25","cost":4825,"rev":5772,"conv":380,"cac":12.7,"roi":0.2},{"id":"CAMP07007","ch":"Display","day":"26","cost":4822,"rev":7198,"conv":456,"cac":10.57,"roi":0.49},{"id":"CAMP00353","ch":"Influencer","day":"18","cost":4821,"rev":6707,"conv":1172,"cac":4.11,"roi":0.39},{"id":"CAMP08070","ch":"Display","day":"26","cost":4718,"rev":6242,"conv":302,"cac":15.62,"roi":0.32},{"id":"CAMP05185","ch":"Email","day":"01","cost":4608,"rev":6167,"conv":1873,"cac":2.46,"roi":0.34},{"id":"CAMP07873","ch":"Influencer","day":"11","cost":4606,"rev":6611,"conv":1102,"cac":4.18,"roi":0.44},{"id":"CAMP04663","ch":"Social","day":"22","cost":4600,"rev":6047,"conv":1422,"cac":3.23,"roi":0.31}],"2025-02":[{"id":"CAMP07420","ch":"Influencer","day":"20","cost":4988,"rev":5640,"conv":381,"cac":13.09,"roi":0.13},{"id":"CAMP02289","ch":"Influencer","day":"19","cost":4985,"rev":5019,"conv":1205,"cac":4.14,"roi":0.01},{"id":"CAMP09350","ch":"Search","day":"26","cost":4920,"rev":6590,"conv":361,"cac":13.63,"roi":0.34},{"id":"CAMP07094","ch":"Social","day":"04","cost":4917,"rev":6479,"conv":203,"cac":24.22,"roi":0.32},{"id":"CAMP01167","ch":"Email","day":"24","cost":4901,"rev":5017,"conv":968,"cac":5.06,"roi":0.02},{"id":"CAMP06818","ch":"Influencer","day":"05","cost":4891,"rev":6528,"conv":793,"cac":6.17,"roi":0.33},{"id":"CAMP04272","ch":"Social","day":"26","cost":4877,"rev":6906,"conv":2670,"cac":1.83,"roi":0.42},{"id":"CAMP00167","ch":"Email","day":"13","cost":4801,"rev":6186,"conv":3282,"cac":1.46,"roi":0.29},{"id":"CAMP01127","ch":"Email","day":"07","cost":4780,"rev":6976,"conv":1330,"cac":3.59,"roi":0.46},{"id":"CAMP06508","ch":"Influencer","day":"05","cost":4740,"rev":7109,"conv":255,"cac":18.59,"roi":0.5},{"id":"CAMP05442","ch":"Influencer","day":"13","cost":4730,"rev":4825,"conv":1289,"cac":3.67,"roi":0.02},{"id":"CAMP08042","ch":"Email","day":"04","cost":4726,"rev":6103,"conv":2480,"cac":1.91,"roi":0.29},{"id":"CAMP06055","ch":"Search","day":"08","cost":4720,"rev":5270,"conv":1798,"cac":2.63,"roi":0.12},{"id":"CAMP03902","ch":"Influencer","day":"16","cost":4717,"rev":5833,"conv":58,"cac":81.33,"roi":0.24},{"id":"CAMP01952","ch":"Social","day":"10","cost":4704,"rev":5831,"conv":1442,"cac":3.26,"roi":0.24}],"2025-03":[{"id":"CAMP09373","ch":"Influencer","day":"29","cost":4978,"rev":7242,"conv":2712,"cac":1.84,"roi":0.45},{"id":"CAMP03986","ch":"Social","day":"22","cost":4944,"rev":4948,"conv":118,"cac":41.9,"roi":0.0},{"id":"CAMP08466","ch":"Social","day":"26","cost":4902,"rev":6373,"conv":1045,"cac":4.69,"roi":0.3},{"id":"CAMP04703","ch":"Influencer","day":"03","cost":4890,"rev":5379,"conv":1406,"cac":3.48,"roi":0.1},{"id":"CAMP07464","ch":"Search","day":"09","cost":4885,"rev":6776,"conv":395,"cac":12.37,"roi":0.39},{"id":"CAMP02273","ch":"Search","day":"14","cost":4873,"rev":5275,"conv":648,"cac":7.52,"roi":0.08},{"id":"CAMP02091","ch":"Email","day":"18","cost":4819,"rev":6955,"conv":679,"cac":7.1,"roi":0.44},{"id":"CAMP02893","ch":"Search","day":"22","cost":4806,"rev":5241,"conv":138,"cac":34.83,"roi":0.09},{"id":"CAMP04792","ch":"Social","day":"04","cost":4781,"rev":7133,"conv":218,"cac":21.93,"roi":0.49},{"id":"CAMP08113","ch":"Email","day":"07","cost":4767,"rev":6872,"conv":2666,"cac":1.79,"roi":0.44},{"id":"CAMP02484","ch":"Display","day":"06","cost":4756,"rev":6899,"conv":962,"cac":4.94,"roi":0.45},{"id":"CAMP08556","ch":"Influencer","day":"01","cost":4747,"rev":6508,"conv":356,"cac":13.33,"roi":0.37},{"id":"CAMP06288","ch":"Email","day":"06","cost":4739,"rev":5206,"conv":3540,"cac":1.34,"roi":0.1},{"id":"CAMP06063","ch":"Email","day":"07","cost":4677,"rev":5611,"conv":566,"cac":8.26,"roi":0.2},{"id":"CAMP09853","ch":"Search","day":"25","cost":4666,"rev":6674,"conv":353,"cac":13.22,"roi":0.43}],"2025-04":[{"id":"CAMP01993","ch":"Influencer","day":"17","cost":4958,"rev":6936,"conv":1313,"cac":3.78,"roi":0.4},{"id":"CAMP06689","ch":"Influencer","day":"23","cost":4931,"rev":7161,"conv":53,"cac":93.04,"roi":0.45},{"id":"CAMP06093","ch":"Social","day":"28","cost":4930,"rev":5449,"conv":446,"cac":11.05,"roi":0.11},{"id":"CAMP06693","ch":"Influencer","day":"23","cost":4920,"rev":6865,"conv":1942,"cac":2.53,"roi":0.4},{"id":"CAMP02904","ch":"Influencer","day":"08","cost":4920,"rev":5942,"conv":2096,"cac":2.35,"roi":0.21},{"id":"CAMP00587","ch":"Influencer","day":"19","cost":4918,"rev":5868,"conv":298,"cac":16.5,"roi":0.19},{"id":"CAMP02906","ch":"Search","day":"08","cost":4908,"rev":5127,"conv":147,"cac":33.39,"roi":0.04},{"id":"CAMP05237","ch":"Email","day":"29","cost":4902,"rev":5873,"conv":320,"cac":15.32,"roi":0.2},{"id":"CAMP05944","ch":"Email","day":"08","cost":4901,"rev":6872,"conv":342,"cac":14.33,"roi":0.4},{"id":"CAMP03435","ch":"Email","day":"19","cost":4877,"rev":5662,"conv":352,"cac":13.86,"roi":0.16},{"id":"CAMP00738","ch":"Influencer","day":"08","cost":4863,"rev":5262,"conv":1402,"cac":3.47,"roi":0.08},{"id":"CAMP05496","ch":"Search","day":"18","cost":4849,"rev":5312,"conv":4157,"cac":1.17,"roi":0.1},{"id":"CAMP02710","ch":"Email","day":"21","cost":4844,"rev":6799,"conv":1341,"cac":3.61,"roi":0.4},{"id":"CAMP00634","ch":"Influencer","day":"01","cost":4836,"rev":5502,"conv":1060,"cac":4.56,"roi":0.14},{"id":"CAMP03117","ch":"Search","day":"12","cost":4774,"rev":5856,"conv":1325,"cac":3.6,"roi":0.23}],"2025-05":[{"id":"CAMP00400","ch":"Display","day":"05","cost":4991,"rev":6883,"conv":601,"cac":8.31,"roi":0.38},{"id":"CAMP03088","ch":"Display","day":"22","cost":4987,"rev":5324,"conv":1616,"cac":3.09,"roi":0.07},{"id":"CAMP06430","ch":"Social","day":"21","cost":4952,"rev":6227,"conv":565,"cac":8.76,"roi":0.26},{"id":"CAMP07820","ch":"Influencer","day":"18","cost":4924,"rev":6255,"conv":1642,"cac":3.0,"roi":0.27},{"id":"CAMP00305","ch":"Social","day":"08","cost":4897,"rev":6431,"conv":768,"cac":6.38,"roi":0.31},{"id":"CAMP07823","ch":"Influencer","day":"03","cost":4889,"rev":6232,"conv":2220,"cac":2.2,"roi":0.27},{"id":"CAMP03416","ch":"Social","day":"05","cost":4868,"rev":6022,"conv":1371,"cac":3.55,"roi":0.24},{"id":"CAMP05205","ch":"Search","day":"19","cost":4859,"rev":7100,"conv":1602,"cac":3.03,"roi":0.46},{"id":"CAMP00303","ch":"Email","day":"15","cost":4857,"rev":6929,"conv":2264,"cac":2.15,"roi":0.43},{"id":"CAMP00042","ch":"Email","day":"11","cost":4856,"rev":5370,"conv":3357,"cac":1.45,"roi":0.11},{"id":"CAMP03347","ch":"Display","day":"07","cost":4822,"rev":6715,"conv":50,"cac":96.44,"roi":0.39},{"id":"CAMP02552","ch":"Email","day":"13","cost":4793,"rev":5847,"conv":548,"cac":8.75,"roi":0.22},{"id":"CAMP07926","ch":"Display","day":"24","cost":4733,"rev":6168,"conv":474,"cac":9.98,"roi":0.3},{"id":"CAMP00365","ch":"Search","day":"31","cost":4722,"rev":5426,"conv":24,"cac":196.77,"roi":0.15},{"id":"CAMP04773","ch":"Search","day":"09","cost":4610,"rev":5231,"conv":2137,"cac":2.16,"roi":0.13}],"2025-06":[{"id":"CAMP00396","ch":"Search","day":"02","cost":4956,"rev":5135,"conv":3867,"cac":1.28,"roi":0.04},{"id":"CAMP07640","ch":"Email","day":"16","cost":4904,"rev":5745,"conv":32,"cac":153.26,"roi":0.17},{"id":"CAMP04802","ch":"Search","day":"27","cost":4898,"rev":6108,"conv":1175,"cac":4.17,"roi":0.25},{"id":"CAMP08226","ch":"Display","day":"28","cost":4880,"rev":7172,"conv":903,"cac":5.4,"roi":0.47},{"id":"CAMP09960","ch":"Email","day":"07","cost":4877,"rev":5109,"conv":366,"cac":13.33,"roi":0.05},{"id":"CAMP07816","ch":"Influencer","day":"15","cost":4840,"rev":5816,"conv":2843,"cac":1.7,"roi":0.2},{"id":"CAMP03860","ch":"Search","day":"06","cost":4832,"rev":6819,"conv":50,"cac":96.64,"roi":0.41},{"id":"CAMP09159","ch":"Social","day":"26","cost":4831,"rev":5467,"conv":914,"cac":5.29,"roi":0.13},{"id":"CAMP04139","ch":"Email","day":"18","cost":4818,"rev":5527,"conv":637,"cac":7.56,"roi":0.15},{"id":"CAMP01833","ch":"Search","day":"15","cost":4783,"rev":6302,"conv":317,"cac":15.09,"roi":0.32},{"id":"CAMP07721","ch":"Display","day":"25","cost":4775,"rev":6623,"conv":2398,"cac":1.99,"roi":0.39},{"id":"CAMP06926","ch":"Influencer","day":"01","cost":4764,"rev":5301,"conv":314,"cac":15.17,"roi":0.11},{"id":"CAMP02133","ch":"Display","day":"02","cost":4758,"rev":6323,"conv":328,"cac":14.51,"roi":0.33},{"id":"CAMP01785","ch":"Display","day":"15","cost":4757,"rev":5088,"conv":2082,"cac":2.28,"roi":0.07},{"id":"CAMP02195","ch":"Email","day":"22","cost":4755,"rev":5145,"conv":812,"cac":5.86,"roi":0.08}],"2025-07":[{"id":"CAMP00033","ch":"Influencer","day":"07","cost":4969,"rev":7370,"conv":46,"cac":108.02,"roi":0.48},{"id":"CAMP03843","ch":"Search","day":"27","cost":4968,"rev":7180,"conv":491,"cac":10.12,"roi":0.45},{"id":"CAMP07905","ch":"Social","day":"08","cost":4956,"rev":5512,"conv":1076,"cac":4.61,"roi":0.11},{"id":"CAMP10000","ch":"Email","day":"09","cost":4938,"rev":6884,"conv":821,"cac":6.01,"roi":0.39},{"id":"CAMP07363","ch":"Social","day":"01","cost":4938,"rev":5167,"conv":1066,"cac":4.63,"roi":0.05},{"id":"CAMP00666","ch":"Display","day":"22","cost":4933,"rev":5767,"conv":339,"cac":14.55,"roi":0.17},{"id":"CAMP03559","ch":"Influencer","day":"13","cost":4928,"rev":5028,"conv":773,"cac":6.38,"roi":0.02},{"id":"CAMP00022","ch":"Influencer","day":"11","cost":4881,"rev":5894,"conv":2870,"cac":1.7,"roi":0.21},{"id":"CAMP09864","ch":"Influencer","day":"28","cost":4860,"rev":7200,"conv":1641,"cac":2.96,"roi":0.48},{"id":"CAMP04841","ch":"Search","day":"02","cost":4825,"rev":5795,"conv":1201,"cac":4.02,"roi":0.2},{"id":"CAMP08280","ch":"Search","day":"06","cost":4800,"rev":6159,"conv":99,"cac":48.48,"roi":0.28},{"id":"CAMP08805","ch":"Search","day":"09","cost":4794,"rev":6524,"conv":209,"cac":22.94,"roi":0.36},{"id":"CAMP01821","ch":"Email","day":"21","cost":4784,"rev":5744,"conv":281,"cac":17.02,"roi":0.2},{"id":"CAMP07854","ch":"Email","day":"06","cost":4777,"rev":5926,"conv":523,"cac":9.13,"roi":0.24},{"id":"CAMP04568","ch":"Email","day":"28","cost":4759,"rev":6869,"conv":228,"cac":20.87,"roi":0.44}]},"P25":0.5,"P75":1.51,"targets":{"roi":1.0,"winRate":0.25,"underRate":0.25,"spendRisk":0.25,"cac":2.5}};
+
+if(typeof Chart!=='undefined'){Chart.defaults.font.family="'Work Sans',sans-serif";Chart.defaults.color="#7a8781";Chart.defaults.font.size=11;}
+const GRN="#235057",ORG="#F28840",YEL="#FFC229",LGR="#60BF88",RED="#d9614f",GRID="rgba(35,80,87,.08)";const D=DATA;
+var TITLES={campRoi:{x:'Month',y:'Campaigns',y1:'Net ROI'},statusStack:{x:'Month',y:'Spend (USD)'}};
+const MN={'01':'January','02':'February','03':'March','04':'April','05':'May','06':'June','07':'July'};
+const SH={'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'May','06':'Jun','07':'Jul'};
+function mlong(ym){return MN[ym.slice(5)]+' '+ym.slice(0,4);}
+function pad(i){return String(i).padStart(2,'0');}
+function usd(n){return '$'+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(0)+'k':Math.round(n));}
+function num(n){return Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(1)+'k':Math.round(n).toLocaleString();}
+function pctd(c,p){return (p==null||p===0)?null:(c-p)/Math.abs(p)*100;}
+function dchip(c,p,goodUp){var v=pctd(c,p);if(v==null)return '<span class="delta flat">— no prior</span>';var up=v>=0;var cls=(goodUp===false?!up:up)?'up':'down';return '<span class="delta '+cls+'">'+(up?'▲':'▼')+' '+Math.abs(v).toFixed(1)+'% MoM</span>';}
+var _c={};
+function mk(id,cfg){var el=document.getElementById(id);if(typeof Chart==='undefined'){if(el&&el.parentElement)el.parentElement.innerHTML='<div style="color:#7a8781;font-size:12px;padding:24px;text-align:center">Chart library unavailable (offline).</div>';return;}try{if(cfg.options&&cfg.options.scales&&typeof TITLES!=='undefined'&&TITLES[id]){var _t=TITLES[id];['x','y','y1'].forEach(function(k){if(cfg.options.scales[k]&&_t[k])cfg.options.scales[k].title={display:true,text:_t[k],color:'#5f6f68',font:{size:10,weight:'600'}};});}}catch(e){}if(_c[id])_c[id].destroy();_c[id]=new Chart(el,cfg);}
+function safe(fn){try{fn();}catch(e){if(window.console)console.error(e);}}
+function ax(e){return Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:GRID}},y:{grid:{color:GRID}}}},e||{});}
+function bullets(a){document.getElementById('bullets').innerHTML=a.map(function(b){return '<li>'+b+'</li>';}).join('');}
+
+
+function sc(label,val,delta,target,goal,warn){
+ var g=(goal==null)?null:goal;var w=g==null?5:Math.max(5,Math.min(g,1.15)*100/1.15);var col=g==null?'var(--muted)':(g>=1?'var(--lgreen)':(g>=0.8?'var(--orange)':'var(--red)'));
+ var goalTxt=(g==null)?'—':Math.round(g*100)+'% of goal';
+ return '<div class="kpi sc'+(warn?' warn':'')+'"><div class="k">'+label+(warn?'<span class="wico">⚠</span>':'')+'</div><div class="v">'+val+'</div><div class="d">'+delta+'</div><div class="tgt"><span>Target '+target+'</span><span>'+goalTxt+'</span></div><div class="goal"><i style="width:'+w+'%;background:'+col+'"></i></div></div>';
+}
+function ctx(k,v,d){return '<div class="kpi ctx"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d">'+d+'</div></div>';}
+function kmtd(k,v,d){return '<div class="kpi mtd"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d">'+d+'</div></div>';}
+function render(ym){
+ var mo=D.monthly,T=D.targets,idx=D.monthsSel.indexOf(ym),prevYm=idx>0?D.monthsSel[idx-1]:null,sel=D.monthsSel,sidx=idx;
+ var c=mo[ym],p=prevYm?mo[prevYm]:null,yr=ym.slice(0,4),mm=+ym.slice(5);
+ var winR=c.win/c.camps, undR=c.under/c.camps, risk=c.spend?c.underSpend/c.spend:0;
+ var pWinR=p?p.win/p.camps:null,pUndR=p?p.under/p.camps:null,pRisk=p&&p.spend?p.underSpend/p.spend:null;
+ var roiG=c.roi/T.roi,winG=winR/T.winRate,undG=T.underRate/undR,riskG=T.spendRisk/risk,cacG=T.cac/c.cac;
+ document.getElementById('scSub').textContent='· '+mlong(ym)+(prevYm?' vs '+mlong(prevYm):'')+' · targets illustrative';
+ document.getElementById('scorecard').innerHTML=
+  sc('Net ROI',c.roi.toFixed(2)+'×',dchip(c.roi,p&&p.roi),T.roi.toFixed(2)+'×',roiG,roiG<1)+
+  sc('Winner rate',(winR*100).toFixed(0)+'%',dchip(winR,pWinR),(T.winRate*100).toFixed(0)+'%',winG,winG<1)+
+  sc('Under-performer rate',(undR*100).toFixed(0)+'%',dchip(undR,pUndR,false),(T.underRate*100).toFixed(0)+'%',undG,undG<1)+
+  sc('Spend at risk',(risk*100).toFixed(0)+'%',dchip(risk,pRisk,false),(T.spendRisk*100).toFixed(0)+'%',riskG,riskG<1)+
+  sc('Cost / conversion','$'+c.cac.toFixed(2),dchip(c.cac,p&&p.cac,false),'$'+T.cac.toFixed(2),cacG,cacG<1);
+ document.getElementById('context').innerHTML=
+  ctx('Live campaigns',num(c.camps),dchip(c.camps,p&&p.camps))+
+  ctx('Winners',num(c.win),dchip(c.win,p&&p.win))+
+  ctx('Under-performers',num(c.under),dchip(c.under,p&&p.under,false))+
+  ctx('Spend at risk',usd(c.underSpend),dchip(c.underSpend,p&&p.underSpend,false));
+ // YTD
+ var Y={camps:0,win:0,watch:0,under:0,spend:0,underSpend:0};for(var i=1;i<=mm;i++){var m=mo['2025-'+pad(i)];for(var k in Y)Y[k]+=m[k];}
+ document.getElementById('mtdSub').textContent='· January–'+MN[ym.slice(5)]+' '+yr+' cumulative · no 2024 (YoY n/a)';
+ document.getElementById('mtd').innerHTML=
+  kmtd('Campaigns',num(Y.camps),'<span class="delta flat">no 2024</span>')+
+  kmtd('Winners',num(Y.win),'<span class="delta flat">no 2024</span>')+
+  kmtd('Under-performers',num(Y.under),'<span class="delta flat">no 2024</span>')+
+  kmtd('Spend at risk',usd(Y.underSpend),'<span class="delta flat">no 2024</span>');
+ var mons=[];for(i=1;i<=mm;i++)mons.push('2025-'+pad(i));
+ var labs=mons.map(function(m){return SH[m.slice(5)];});
+ document.getElementById('trendSub').textContent='· campaigns & ROI across '+SH[sel[0].slice(5)]+'–'+SH[sel[sel.length-1].slice(5)]+' '+yr+' · status split for '+mlong(ym);
+ document.getElementById('aSub').textContent='· '+SH[sel[0].slice(5)]+'–'+SH[sel[sel.length-1].slice(5)]+' '+yr;
+ document.getElementById('bSub').textContent='· '+mlong(ym)+' · campaign count';
+ document.getElementById('cSub').textContent='· Jan–'+SH[ym.slice(5)]+' '+yr+' · USD';
+ document.getElementById('tableSub').textContent='· '+mlong(ym)+' · by spend';
+ // table
+ var u=D.underTop[ym]||[];
+ document.getElementById('opsTable').innerHTML='<div class="tablewrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Started</th><th>Spend</th><th>Conv.</th><th>CAC</th><th>Net ROI</th><th>Status</th></tr></thead><tbody>'+
+   u.slice(0,10).map(function(c){return '<tr><td>'+c.id+'</td><td>'+c.ch+'</td><td>'+SH[ym.slice(5)]+' '+c.day+'</td><td>$'+c.cost.toLocaleString()+'</td><td>'+num(c.conv)+'</td><td>$'+c.cac.toFixed(2)+'</td><td>'+c.roi.toFixed(2)+'</td><td><span class="pill under">Under</span></td></tr>';}).join('')+'</tbody></table></div>';
+ // annotation + bullets
+ var below=[];if(roiG<1)below.push('net ROI ('+c.roi.toFixed(2)+'×)');if(winG<1)below.push('winner rate');if(undG<1)below.push('under-performer rate ('+(undR*100).toFixed(0)+'%)');if(riskG<1)below.push('spend at risk ('+(risk*100).toFixed(0)+'%)');if(cacG<1)below.push('cost/conversion');
+ var ok=[];if(roiG>=1)ok.push('ROI');if(winG>=1)ok.push('winner rate');if(undG>=1)ok.push('under-performer rate');if(riskG>=1)ok.push('spend at risk');if(cacG>=1)ok.push('cost/conversion');
+ document.getElementById('annot').innerHTML='<b>Top line ('+mlong(ym)+'):</b> '+below.length+' of 5 portfolio KPIs are <span class="warn">below target</span>. '+(ok.length?'On track: '+ok.join(', ')+'. ':'')+(below.length?'Watch: '+below.join('; ')+'.':'');
+ var topU=u[0];
+ bullets([
+  '<b>'+num(c.under)+'</b> of '+num(c.camps)+' campaigns under-perform ('+(undR*100).toFixed(0)+'%), tying up <b>'+usd(c.underSpend)+'</b> ('+(risk*100).toFixed(0)+'% of spend) — pausing or reworking the bottom list frees budget immediately.',
+  (topU?'The costliest under-performer is <b>'+topU.id+'</b> ('+topU.ch+', $'+topU.cost.toLocaleString()+' at '+topU.roi.toFixed(2)+' ROI, $'+topU.cac.toFixed(2)+' CAC) — a prime candidate to cut. ':'')+'Winners and under-performers cost similar to run, so reallocation beats adding spend.',
+  'Portfolio net ROI is <b>'+c.roi.toFixed(2)+'×</b> with a '+(winR*100).toFixed(0)+'% winner rate; shifting the at-risk spend toward proven winners is the fastest path above the 1.00 target.']);
+ // charts
+ safe(function(){var L=sel.map(function(m){return SH[m.slice(5)];});mk('campRoi',{data:{labels:L,datasets:[
+   {type:'bar',label:'Campaigns',data:sel.map(function(m){return mo[m].camps;}),backgroundColor:'rgba(35,80,87,.5)',yAxisID:'y'},
+   {type:'line',label:'Net ROI',data:sel.map(function(m){return mo[m].roi;}),borderColor:ORG,backgroundColor:'transparent',tension:.35,pointRadius:L.map(function(x,i){return i==sidx?5:2;}),yAxisID:'y1'}]},
+   options:ax({plugins:{legend:{display:true}},scales:{x:{grid:{color:GRID}},y:{position:'left',grid:{color:GRID}},y1:{position:'right',grid:{display:false}}}})});});
+ safe(function(){mk('statusSplit',{type:'pie',data:{labels:['Winners','Watch','Under'],datasets:[{data:[c.win,c.watch,c.under],backgroundColor:[LGR,YEL,RED],borderWidth:1,borderColor:'#fff'}]},
+   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}},
+   plugins:[{id:'pielab',afterDraw:function(ch){var cx=ch.ctx;ch.getDatasetMeta(0).data.forEach(function(arc,i){var pos=arc.tooltipPosition();var lbl=ch.data.labels[i]+' '+num(ch.data.datasets[0].data[i]);cx.save();cx.font='700 11px Work Sans, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='rgba(0,0,0,0.18)';cx.fillText(lbl,pos.x+1,pos.y+1);cx.fillStyle='#fff';cx.fillText(lbl,pos.x,pos.y);cx.restore();});}}]});});
+ safe(function(){mk('statusStack',{type:'line',data:{labels:labs,datasets:[
+   {label:'Winners',data:mons.map(function(m){return mo[m].winSpend;}),borderColor:LGR,backgroundColor:'rgba(96,191,136,.35)',fill:true,stack:'s',tension:.3,pointRadius:0},
+   {label:'Watch',data:mons.map(function(m){return mo[m].watchSpend;}),borderColor:YEL,backgroundColor:'rgba(255,194,41,.30)',fill:true,stack:'s',tension:.3,pointRadius:0},
+   {label:'Under',data:mons.map(function(m){return mo[m].underSpend;}),borderColor:RED,backgroundColor:'rgba(217,97,79,.30)',fill:true,stack:'s',tension:.3,pointRadius:0}]},
+   options:ax({plugins:{legend:{display:true}},scales:{x:{grid:{display:false}},y:{stacked:true,grid:{color:GRID},ticks:{callback:function(v){return usd(v);}}}}})});});
+}
+function renderAll(){var s=document.getElementById('monthSel');if(!s.options.length){s.innerHTML=D.monthsSel.map(function(m){return '<option value="'+m+'"'+(m==='2025-07'?' selected':'')+'>'+mlong(m)+'</option>';}).join('');s.addEventListener('change',function(){render(this.value);});}render(s.value||'2025-07');}
+
+const PASS="operations";
+function unlock(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';if(!window._i){window._i=1;try{renderAll();}catch(e){if(window.console)console.error(e);}}}
+function tryPass(v){if((v||'').trim().toLowerCase()===PASS){unlock();return true;}return false;}
+document.addEventListener('DOMContentLoaded',function(){var k=new URLSearchParams(location.search).get('k')||location.hash.replace('#','');if(tryPass(k))return;document.getElementById('lock').style.display='flex';document.getElementById('pwbtn').addEventListener('click',function(){if(!tryPass(document.getElementById('pw').value))document.getElementById('pwerr').style.display='block';});document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('pwbtn').click();});});
+</script></body></html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>General Management · AR Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--green:#235057;--green2:#2f6b73;--orange:#F28840;--yellow:#FFC229;--lgreen:#60BF88;--cream:#F5F2EC;--ink:#1c2b2b;--muted:#7a8781;--card:#ffffff;--line:#e6dfd1;--red:#d9614f;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.45}
+.wrap{max-width:1160px;margin:0 auto;padding:22px}
+/* logo */
+.logo{display:flex;align-items:center;gap:11px}
+.mono{width:42px;height:42px;border-radius:11px;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-1px}
+.logo .wm{font-weight:800;font-size:17px;color:var(--green);letter-spacing:.3px;line-height:1}
+.logo .wm small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.htitle{text-align:right}
+.htitle h1{font-size:19px;font-weight:700;color:var(--green)}
+.role{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 10px;border-radius:20px}
+.role.growth{background:var(--lgreen);color:#0e3d2a}.role.ceo{background:var(--green)}.role.operations{background:var(--orange)}.role.product{background:var(--yellow);color:#5a4300}
+a.logout{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:8px;margin-left:10px}
+a.logout:hover{color:var(--green);border-color:var(--green)}
+/* sections */
+.secttl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--green);margin:24px 0 14px}
+.secttl .bar{width:5px;height:20px;border-radius:3px;background:var(--orange)}
+.secttl small{font-weight:500;color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 1px 2px rgba(35,80,87,.04)}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi .v{font-size:25px;font-weight:800;color:var(--green);margin-top:6px;letter-spacing:-.5px}
+.kpi .d{font-size:12px;margin-top:5px;font-weight:600}
+.delta.up{color:#2e9e6b}.delta.down{color:var(--red)}.delta.flat{color:var(--muted)}
+.mtd{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
+.mtd .kpi .v{color:var(--orange)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(35,80,87,.04)}
+.card h3{font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px}
+.card h3 small{font-weight:500;color:var(--muted)}
+.chartbox{position:relative;height:250px}
+.insight{background:linear-gradient(135deg,#fff,#faf7f0);border:1px solid var(--line);border-left:4px solid var(--lgreen);border-radius:14px;padding:16px 18px;margin-top:18px}
+.insight h4{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--lgreen);margin-bottom:10px}
+.insight ul{margin:0;padding-left:0;list-style:none}
+.insight li{position:relative;padding-left:22px;margin-bottom:9px;font-size:13.5px;line-height:1.5}
+.insight li:last-child{margin-bottom:0}
+.insight li:before{content:'';position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.insight b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+th{text-align:right;padding:8px 9px;color:var(--muted);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 9px;text-align:right;border-bottom:1px solid #f0ebe0}
+tbody tr:hover{background:#faf7f0}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700}
+.pill.win{background:rgba(96,191,136,.2);color:#1f7a4f}.pill.watch{background:rgba(255,194,41,.25);color:#8a6b00}.pill.under{background:rgba(217,97,79,.18);color:var(--red)}
+.foot{color:var(--muted);font-size:11px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+.tablewrap{max-height:420px;overflow:auto}
+/* lock */
+#lock{display:none;position:fixed;inset:0;background:var(--cream);z-index:50;align-items:center;justify-content:center;flex-direction:column}
+.lockcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 32px;width:340px;text-align:center;box-shadow:0 8px 30px rgba(35,80,87,.10)}
+.lockcard .mono{margin:0 auto 16px;width:52px;height:52px;font-size:23px}
+.lockcard h2{font-size:16px;color:var(--green);font-weight:700;margin-bottom:4px}
+.lockcard p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.lockcard input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;outline:none;text-align:center}
+.lockcard input:focus{border-color:var(--green)}
+.lockcard button{width:100%;margin-top:11px;padding:11px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.lockcard button:hover{background:var(--green2)}
+#pwerr{display:none;color:var(--red);font-size:12px;margin-top:10px}
+.lockcard .hint{font-size:10.5px;color:var(--muted);margin-top:14px}
+#app{display:none}
+
+.annot{background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:12px 15px;margin-bottom:8px;font-size:13px;line-height:1.5}
+.annot b{color:var(--green)} .annot .warn{color:var(--red);font-weight:700}
+.sc .tgt{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:8px}
+.sc .goal{height:5px;border-radius:3px;background:#ece7db;margin-top:5px;overflow:hidden}
+.sc .goal>i{display:block;height:100%}
+.kpi.warn{border-color:var(--red);box-shadow:0 0 0 1px rgba(217,97,79,.12)}
+.wico{color:var(--red);font-weight:800;margin-left:4px}
+.kpi.ctx{background:#faf7f0}.kpi.ctx .v{font-size:20px;color:var(--green)}
+.msel{background:var(--card);color:var(--green);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600;font-family:inherit;outline:none;cursor:pointer}
+.msel:focus{border-color:var(--green)}
+.htitle .mrow{display:flex;align-items:center;gap:7px;justify-content:flex-end;margin-top:7px}
+.htitle .mrow label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+
+.cbar{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.cbar .nm{width:130px;font-size:12px;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .track{flex:1;background:#ece7db;border-radius:5px;height:16px;overflow:hidden}
+.cbar .track>i{display:block;height:100%;background:var(--green);border-radius:5px}
+.cbar .pc{width:46px;font-size:12px;font-weight:700;color:var(--green);text-align:right}
+.cbar .yo{width:86px;font-size:11px;font-weight:700;text-align:right}
+.cbar .yo.up{color:#2e9e6b}.cbar .yo.down{color:var(--red)}.cbar .yo.flat{color:var(--muted)}
+</style></head><body><div id="lock"><div class="lockcard"><div class="mono">ar</div><h2>Growth &amp; Performance</h2><p>Marketing acquisition &amp; efficiency — restricted view.</p>
+<input id="pw" type="password" placeholder="Enter access word" autocomplete="off">
+<button id="pwbtn">Unlock dashboard</button><div id="pwerr">Incorrect access word for this dashboard.</div>
+<div class="hint">Restricted view · AR Digital</div></div></div><div id="app"><div class="wrap"><header class="top"><div class="logo"><div class="mono">ar</div><div class="wm">AR Digital<small>Ángeles Rodes</small></div></div><div class="htitle"><h1>Growth &amp; Performance</h1><span class="role growth">GROWTH</span><div class="mrow"><label>Month</label><select id="monthSel" class="msel"></select></div></div></header>
+<div class="annot" id="annot"></div>
+<div class="secttl"><span class="bar"></span>Performance scorecard <small id="scSub"></small></div>
+<div class="kpis" id="scorecard"></div>
+<div class="secttl" style="font-size:12.5px;margin-top:18px"><span class="bar" style="background:var(--muted)"></span>Context <small>· raw funnel totals (MoM)</small></div>
+<div class="kpis" id="context"></div>
+<div class="secttl"><span class="bar"></span>Trends &amp; composition <small id="trendSub"></small></div>
+<div class="g2">
+  <div class="card"><h3>Spend &amp; net ROI by month <small id="aSub"></small></h3><div class="chartbox"><canvas id="spendTrend"></canvas></div></div>
+  <div class="card"><h3>Spend by channel <small id="bSub"></small></h3><div class="chartbox"><canvas id="chanMonth"></canvas></div></div>
+</div>
+<div class="secttl"><span class="bar"></span>Year-to-Date <small id="mtdSub"></small></div>
+<div class="mtd" id="mtd"></div>
+<div class="g2" style="margin-top:14px">
+  <div class="card"><h3>Spend vs. conversions <small id="cSub"></small></h3><div class="chartbox"><canvas id="ytdSC"></canvas></div></div>
+  <div class="card"><h3>Click &amp; conversion rate <small id="dSub"></small></h3><div class="chartbox"><canvas id="rates"></canvas></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Spend by channel — YTD <small id="eSub"></small></h3><div class="chartbox" style="height:230px"><canvas id="chanYtd"></canvas></div></div>
+<div class="insight"><h4>What this means</h4><ul id="bullets"></ul></div><div class="foot"><a href="portal.html" style="color:var(--muted)">← All dashboards</a> · <b>AR Digital</b> · Growth &amp; Performance · figures <b>USD</b>. Source: campaign analytics (ar-digital_analytics_web_traffic.csv), 2025 only — <b>no prior-year (YoY) comparison available</b>; MoM is the primary comparison. KPI targets illustrative. Access control is client-side (demo).</div></div></div><script>
+const DATA={"monthsSel":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07"],"monthly":{"2025-01":{"spend":2121092,"rev":4321749,"conv":872983,"clk":7245441,"imp":130613689,"lead":2203044,"camps":859},"2025-02":{"spend":1958671,"rev":3917068,"conv":730725,"clk":6109773,"imp":113941465,"lead":1837142,"camps":759},"2025-03":{"spend":2163767,"rev":4355048,"conv":837286,"clk":7005038,"imp":127738832,"lead":2135896,"camps":824},"2025-04":{"spend":2270412,"rev":4583818,"conv":924076,"clk":7506472,"imp":135574428,"lead":2253559,"camps":865},"2025-05":{"spend":2250757,"rev":4533401,"conv":817599,"clk":6741294,"imp":129912499,"lead":2017597,"camps":864},"2025-06":{"spend":2086429,"rev":4080667,"conv":863365,"clk":7210725,"imp":126810737,"lead":2149299,"camps":841},"2025-07":{"spend":2138898,"rev":4239111,"conv":854471,"clk":6970857,"imp":125646137,"lead":2137353,"camps":838}},"channel":{"2025-01":{"Search":{"spend":402597,"rev":834050,"conv":165475,"clk":1371131,"imp":25113485,"lead":429330,"camps":166},"Email":{"spend":401112,"rev":804800,"conv":168021,"clk":1555061,"imp":25572567,"lead":440117,"camps":163},"Social":{"spend":426963,"rev":882899,"conv":170388,"clk":1393144,"imp":26236313,"lead":416826,"camps":177},"Display":{"spend":407571,"rev":837149,"conv":175493,"clk":1394016,"imp":25494596,"lead":434182,"camps":170},"Influencer":{"spend":482849,"rev":962851,"conv":193606,"clk":1532089,"imp":28196728,"lead":482589,"camps":183}},"2025-02":{"Search":{"spend":424686,"rev":860284,"conv":140765,"clk":1175354,"imp":22307960,"lead":352190,"camps":160},"Email":{"spend":378942,"rev":737531,"conv":140988,"clk":1207521,"imp":22863001,"lead":364298,"camps":143},"Social":{"spend":366864,"rev":707753,"conv":154248,"clk":1175606,"imp":21242248,"lead":369454,"camps":142},"Display":{"spend":378800,"rev":773493,"conv":148324,"clk":1224519,"imp":22613946,"lead":372717,"camps":150},"Influencer":{"spend":409378,"rev":838007,"conv":146400,"clk":1326773,"imp":24914310,"lead":378483,"camps":164}},"2025-03":{"Search":{"spend":400894,"rev":816431,"conv":137696,"clk":1204661,"imp":21833621,"lead":354262,"camps":155},"Email":{"spend":471059,"rev":961012,"conv":181379,"clk":1446542,"imp":27059842,"lead":474239,"camps":173},"Social":{"spend":449705,"rev":873904,"conv":177592,"clk":1525376,"imp":27857555,"lead":465264,"camps":168},"Display":{"spend":457957,"rev":913946,"conv":173471,"clk":1449952,"imp":24318347,"lead":435609,"camps":176},"Influencer":{"spend":384151,"rev":789755,"conv":167148,"clk":1378507,"imp":26669467,"lead":406522,"camps":152}},"2025-04":{"Search":{"spend":392366,"rev":781616,"conv":161662,"clk":1281682,"imp":23208750,"lead":387301,"camps":152},"Email":{"spend":474577,"rev":992173,"conv":207290,"clk":1620776,"imp":28467524,"lead":504351,"camps":182},"Social":{"spend":455948,"rev":925235,"conv":165235,"clk":1467015,"imp":26747790,"lead":408932,"camps":175},"Display":{"spend":446665,"rev":888236,"conv":181462,"clk":1484744,"imp":27185779,"lead":443399,"camps":170},"Influencer":{"spend":500856,"rev":996557,"conv":208427,"clk":1652255,"imp":29964585,"lead":509576,"camps":186}},"2025-05":{"Search":{"spend":486167,"rev":953960,"conv":192524,"clk":1488619,"imp":27966073,"lead":464712,"camps":191},"Email":{"spend":383324,"rev":772726,"conv":155672,"clk":1239867,"imp":22652373,"lead":383474,"camps":152},"Social":{"spend":453770,"rev":898991,"conv":156975,"clk":1341650,"imp":24978707,"lead":382445,"camps":177},"Display":{"spend":479227,"rev":974952,"conv":175216,"clk":1452662,"imp":27791833,"lead":440973,"camps":182},"Influencer":{"spend":448270,"rev":932771,"conv":137212,"clk":1218496,"imp":26523513,"lead":345993,"camps":162}},"2025-06":{"Search":{"spend":378589,"rev":767457,"conv":168445,"clk":1353043,"imp":22521490,"lead":405116,"camps":152},"Email":{"spend":407627,"rev":777863,"conv":164022,"clk":1350642,"imp":22878977,"lead":407061,"camps":165},"Social":{"spend":423776,"rev":814847,"conv":156304,"clk":1287194,"imp":24755826,"lead":379515,"camps":164},"Display":{"spend":470616,"rev":921058,"conv":204822,"clk":1739013,"imp":30036541,"lead":518418,"camps":191},"Influencer":{"spend":405820,"rev":799441,"conv":169772,"clk":1480833,"imp":26617903,"lead":439189,"camps":169}},"2025-07":{"Search":{"spend":456480,"rev":909684,"conv":175464,"clk":1377581,"imp":25882227,"lead":435475,"camps":169},"Email":{"spend":440589,"rev":889938,"conv":190413,"clk":1465704,"imp":26669364,"lead":461448,"camps":175},"Social":{"spend":389147,"rev":756202,"conv":168693,"clk":1348979,"imp":24389245,"lead":408039,"camps":170},"Display":{"spend":388400,"rev":784849,"conv":138008,"clk":1209072,"imp":22714318,"lead":361100,"camps":147},"Influencer":{"spend":464282,"rev":898437,"conv":181893,"clk":1569521,"imp":25990983,"lead":471291,"camps":177}}},"channels":["Search","Email","Social","Display","Influencer"],"targets":{"roi":1.0,"cvr":0.12,"ctr":0.055,"cac":2.5,"cpc":0.291},"note":"Analytics (campaigns) data is 2025 only \u2014 no prior-year (YoY) comparison available."};
+
+if(typeof Chart!=='undefined'){Chart.defaults.font.family="'Work Sans',sans-serif";Chart.defaults.color="#7a8781";Chart.defaults.font.size=11;}
+const GRN="#235057",ORG="#F28840",YEL="#FFC229",LGR="#60BF88",GRID="rgba(35,80,87,.08)";const D=DATA;
+var TITLES={spendTrend:{x:'Month',y:'Spend (USD)',y1:'Net ROI'},chanMonth:{x:'Spend (USD)'},ytdSC:{x:'Month',y:'Spend (USD)',y1:'Conversions'},rates:{x:'Month',y:'Rate (%)'},chanYtd:{x:'Spend (USD)'}};
+const MN={'01':'January','02':'February','03':'March','04':'April','05':'May','06':'June','07':'July'};
+const SH={'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'May','06':'Jun','07':'Jul'};
+function mlong(ym){return MN[ym.slice(5)]+' '+ym.slice(0,4);}
+function pad(i){return String(i).padStart(2,'0');}
+function usd(n){return '$'+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(0)+'k':Math.round(n));}
+function num(n){return Math.abs(n)>=1e6?(n/1e6).toFixed(1)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(0)+'k':Math.round(n).toLocaleString();}
+function pctd(c,p){return (p==null||p===0)?null:(c-p)/Math.abs(p)*100;}
+function dchip(c,p,goodUp){var v=pctd(c,p);if(v==null)return '<span class="delta flat">— no prior</span>';var up=v>=0;var cls=(goodUp===false?!up:up)?'up':'down';return '<span class="delta '+cls+'">'+(up?'▲':'▼')+' '+Math.abs(v).toFixed(1)+'% MoM</span>';}
+var _c={};
+function mk(id,cfg){var el=document.getElementById(id);if(typeof Chart==='undefined'){if(el&&el.parentElement)el.parentElement.innerHTML='<div style="color:#7a8781;font-size:12px;padding:24px;text-align:center">Chart library unavailable (offline).</div>';return;}try{if(cfg.options&&cfg.options.scales&&typeof TITLES!=='undefined'&&TITLES[id]){var _t=TITLES[id];['x','y','y1'].forEach(function(k){if(cfg.options.scales[k]&&_t[k])cfg.options.scales[k].title={display:true,text:_t[k],color:'#5f6f68',font:{size:10,weight:'600'}};});}}catch(e){}if(_c[id])_c[id].destroy();_c[id]=new Chart(el,cfg);}
+function safe(fn){try{fn();}catch(e){if(window.console)console.error(e);}}
+function ax(e){return Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:GRID}},y:{grid:{color:GRID}}}},e||{});}
+function bullets(a){document.getElementById('bullets').innerHTML=a.map(function(b){return '<li>'+b+'</li>';}).join('');}
+function ratios(m){return {spend:m.spend,rev:m.rev,conv:m.conv,clk:m.clk,imp:m.imp,lead:m.lead,camps:m.camps,roi:m.spend?(m.rev-m.spend)/m.spend:0,cvr:m.clk?m.conv/m.clk:0,ctr:m.imp?m.clk/m.imp:0,cac:m.conv?m.spend/m.conv:0,cpc:m.clk?m.spend/m.clk:0};}
+
+
+function sc(label,val,delta,target,goal,warn){
+ var g=(goal==null)?null:goal;var w=g==null?5:Math.max(5,Math.min(g,1.15)*100/1.15);var col=g==null?'var(--muted)':(g>=1?'var(--lgreen)':(g>=0.8?'var(--orange)':'var(--red)'));
+ var goalTxt=(g==null)?'—':Math.round(g*100)+'% of goal';
+ return '<div class="kpi sc'+(warn?' warn':'')+'"><div class="k">'+label+(warn?'<span class="wico">⚠</span>':'')+'</div><div class="v">'+val+'</div><div class="d">'+delta+'</div><div class="tgt"><span>Target '+target+'</span><span>'+goalTxt+'</span></div><div class="goal"><i style="width:'+w+'%;background:'+col+'"></i></div></div>';
+}
+function ctx(k,v,d){return '<div class="kpi ctx"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d">'+d+'</div></div>';}
+function kmtd(k,v,d){return '<div class="kpi mtd"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d">'+d+'</div></div>';}
+function chartBars(id,arr,tot,titleTop){safe(function(){mk(id,{type:'bar',data:{labels:arr.map(function(a){return a.ch;}),datasets:[{data:arr.map(function(a){return a.spend;}),backgroundColor:GRN,borderRadius:4}]},
+   options:Object.assign(ax(),{indexAxis:'y',layout:{padding:{right:60}},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return usd(c.parsed.x)+' · '+(arr[c.dataIndex].spend/tot*100).toFixed(1)+'% of spend';}}}},scales:{x:{position:'top',grid:{color:GRID},ticks:{callback:function(v){return usd(v);}}},y:{grid:{display:false},ticks:{font:{size:10}}}}}),
+   plugins:[{id:id+'l',afterDatasetsDraw:function(ch){var cx=ch.ctx;ch.getDatasetMeta(0).data.forEach(function(bar,i){cx.save();cx.fillStyle=GRN;cx.font='700 10px Work Sans, sans-serif';cx.textBaseline='middle';cx.fillText((arr[i].spend/tot*100).toFixed(1)+'%',bar.x+5,bar.y);cx.restore();});}}]});});}
+function render(ym){
+ var mo=D.monthly,chd=D.channel,T=D.targets,idx=D.monthsSel.indexOf(ym),prevYm=idx>0?D.monthsSel[idx-1]:null;
+ var c=ratios(mo[ym]),pv=prevYm?ratios(mo[prevYm]):null,yr=ym.slice(0,4),mm=+ym.slice(5),sel=D.monthsSel,sidx=idx;
+ var roiG=c.roi/T.roi,cvrG=c.cvr/T.cvr,ctrG=c.ctr/T.ctr,cacG=T.cac/c.cac,cpcG=T.cpc/c.cpc;
+ document.getElementById('scSub').textContent='· '+mlong(ym)+(prevYm?' vs '+mlong(prevYm):'')+' · USD · targets illustrative';
+ document.getElementById('scorecard').innerHTML=
+  sc('Net ROI',c.roi.toFixed(2)+'×',dchip(c.roi,pv&&pv.roi),T.roi.toFixed(2)+'×',roiG,roiG<1)+
+  sc('Conversion rate',(c.cvr*100).toFixed(1)+'%',dchip(c.cvr,pv&&pv.cvr),(T.cvr*100).toFixed(0)+'%',cvrG,cvrG<1)+
+  sc('Click-through rate',(c.ctr*100).toFixed(2)+'%',dchip(c.ctr,pv&&pv.ctr),(T.ctr*100).toFixed(1)+'%',ctrG,ctrG<1)+
+  sc('Cost / conversion','$'+c.cac.toFixed(2),dchip(c.cac,pv&&pv.cac,false),'$'+T.cac.toFixed(2),cacG,cacG<1)+
+  sc('Cost / click','$'+c.cpc.toFixed(3),dchip(c.cpc,pv&&pv.cpc,false),'$'+T.cpc.toFixed(3),cpcG,cpcG<1);
+ document.getElementById('context').innerHTML=
+  ctx('Marketing spend',usd(c.spend),dchip(c.spend,pv&&pv.spend,false))+
+  ctx('Impressions',num(c.imp),dchip(c.imp,pv&&pv.imp))+
+  ctx('Website visits',num(c.clk),dchip(c.clk,pv&&pv.clk))+
+  ctx('Conversions',num(c.conv),dchip(c.conv,pv&&pv.conv));
+ // YTD sums Jan->sel
+ var Y={spend:0,rev:0,conv:0,clk:0,imp:0,lead:0,camps:0};for(var i=1;i<=mm;i++){var mk2=mo['2025-'+pad(i)];for(var k in Y)Y[k]+=mk2[k];}
+ var y=ratios(Y);
+ document.getElementById('mtdSub').textContent='· January–'+MN[ym.slice(5)]+' '+yr+' cumulative · no 2024 analytics (YoY n/a)';
+ document.getElementById('mtd').innerHTML=
+  kmtd('Marketing spend',usd(Y.spend),'<span class="delta flat">no 2024</span>')+
+  kmtd('Conversions',num(Y.conv),'<span class="delta flat">no 2024</span>')+
+  kmtd('Conversion rate',(y.cvr*100).toFixed(1)+'%','<span class="delta flat">no 2024</span>')+
+  kmtd('Cost / conversion','$'+y.cac.toFixed(2),'<span class="delta flat">no 2024</span>');
+ // monthly arrays Jan->sel
+ var mons=[];for(i=1;i<=mm;i++)mons.push('2025-'+pad(i));
+ var labs=mons.map(function(m){return SH[m.slice(5)];});
+ var mSpend=mons.map(function(m){return mo[m].spend;}), mConv=mons.map(function(m){return mo[m].conv;});
+ var mCtr=mons.map(function(m){return +(ratios(mo[m]).ctr*100).toFixed(2);}), mCvr=mons.map(function(m){return +(ratios(mo[m]).cvr*100).toFixed(1);});
+ // channel selected month
+ var cm=chd[ym]||{};var chans=D.channels.filter(function(k){return cm[k];}).map(function(k){return {ch:k,spend:cm[k].spend};}).sort(function(a,b){return b.spend-a.spend;});
+ var tsp=chans.reduce(function(a,b){return a+b.spend;},0);
+ // channel YTD
+ var cyt={};for(i=1;i<=mm;i++){var cm2=chd['2025-'+pad(i)]||{};for(var kk in cm2)cyt[kk]=(cyt[kk]||0)+cm2[kk].spend;}
+ var chansY=D.channels.filter(function(k){return cyt[k];}).map(function(k){return {ch:k,spend:cyt[k]};}).sort(function(a,b){return b.spend-a.spend;});
+ var tspY=chansY.reduce(function(a,b){return a+b.spend;},0);
+ // subtitles
+ document.getElementById('trendSub').textContent='· spend & ROI across '+SH[sel[0].slice(5)]+'–'+SH[sel[sel.length-1].slice(5)]+' '+yr+' · channel mix for '+mlong(ym);
+ document.getElementById('aSub').textContent='· '+SH[sel[0].slice(5)]+'–'+SH[sel[sel.length-1].slice(5)]+' '+yr;
+ document.getElementById('bSub').textContent='· '+mlong(ym)+' · USD, % of spend';
+ document.getElementById('cSub').textContent='· Jan–'+SH[ym.slice(5)]+' '+yr;
+ document.getElementById('dSub').textContent='· Jan–'+SH[ym.slice(5)]+' '+yr+' · %';
+ document.getElementById('eSub').textContent='· Jan–'+SH[ym.slice(5)]+' '+yr+' · USD, % of spend';
+ // annotation + bullets
+ var below=[];if(roiG<1)below.push('net ROI ('+c.roi.toFixed(2)+'×)');if(cvrG<1)below.push('conversion rate');if(ctrG<1)below.push('CTR');if(cacG<1)below.push('cost/conversion ($'+c.cac.toFixed(2)+')');if(cpcG<1)below.push('cost/click');
+ var ok=[];if(roiG>=1)ok.push('ROI');if(cvrG>=1)ok.push('conversion rate');if(ctrG>=1)ok.push('CTR');if(cacG>=1)ok.push('cost/conversion');if(cpcG>=1)ok.push('cost/click');
+ document.getElementById('annot').innerHTML='<b>Top line ('+mlong(ym)+'):</b> '+below.length+' of 5 efficiency KPIs are <span class="warn">below target</span>. '+(ok.length?'On track: '+ok.join(', ')+'. ':'')+(below.length?'Watch: '+below.join('; ')+'.':'');
+ var topCh=chans[0], cheapCh=D.channels.filter(function(k){return cm[k]&&cm[k].conv;}).map(function(k){return {ch:k,cac:cm[k].spend/cm[k].conv};}).sort(function(a,b){return a.cac-b.cac;})[0];
+ bullets([
+  'Net ROI is <b>'+c.roi.toFixed(2)+'×</b> ('+(roiG>=1?'at/above':'just below')+' the 1.00 target) with a '+(c.cvr*100).toFixed(1)+'% conversion rate — the funnel converts well, so the lever is spend efficiency, not volume.',
+  'Cheapest acquisition is <b>'+(cheapCh?cheapCh.ch:'—')+'</b> at $'+(cheapCh?cheapCh.cac.toFixed(2):'—')+'/conversion while <b>'+topCh.ch+'</b> takes the most spend ('+(topCh.spend/tsp*100).toFixed(0)+'%) — shifting budget toward the lowest-CAC channels is the fastest ROI gain.',
+  'CTR of <b>'+(c.ctr*100).toFixed(2)+'%</b> and CPC of <b>$'+c.cpc.toFixed(3)+'</b> set the top of the funnel; small creative/targeting gains here compound through to conversions next month.']);
+ // charts
+ safe(function(){var L=sel.map(function(m){return SH[m.slice(5)];});mk('spendTrend',{data:{labels:L,datasets:[
+   {type:'bar',label:'Spend',data:sel.map(function(m){return mo[m].spend;}),backgroundColor:'rgba(242,136,64,.55)',yAxisID:'y'},
+   {type:'line',label:'Net ROI',data:sel.map(function(m){return +ratios(mo[m]).roi.toFixed(3);}),borderColor:GRN,backgroundColor:'transparent',tension:.35,pointRadius:L.map(function(x,i){return i==sidx?5:2;}),yAxisID:'y1'}]},
+   options:ax({plugins:{legend:{display:true}},scales:{x:{grid:{color:GRID}},y:{position:'left',grid:{color:GRID},ticks:{callback:function(v){return usd(v);}}},y1:{position:'right',grid:{display:false}}}})});});
+ chartBars('chanMonth',chans,tsp);
+ safe(function(){mk('ytdSC',{type:'line',data:{labels:labs,datasets:[
+   {label:'Spend',data:mSpend,borderColor:ORG,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2.4,yAxisID:'y'},
+   {label:'Conversions',data:mConv,borderColor:GRN,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2.4,yAxisID:'y1'}]},
+   options:ax({plugins:{legend:{display:true}},scales:{x:{grid:{display:false}},y:{position:'left',grid:{color:GRID},ticks:{callback:function(v){return usd(v);}}},y1:{position:'right',grid:{display:false},ticks:{callback:function(v){return num(v);}}}}})});});
+ safe(function(){mk('rates',{type:'line',data:{labels:labs,datasets:[
+   {label:'CTR %',data:mCtr,borderColor:ORG,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2.4},
+   {label:'CVR %',data:mCvr,borderColor:GRN,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2.4}]},
+   options:ax({plugins:{legend:{display:true}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:function(v){return v+'%';}}}}})});});
+ chartBars('chanYtd',chansY,tspY);
+}
+function renderAll(){var s=document.getElementById('monthSel');if(!s.options.length){s.innerHTML=D.monthsSel.map(function(m){return '<option value="'+m+'"'+(m==='2025-07'?' selected':'')+'>'+mlong(m)+'</option>';}).join('');s.addEventListener('change',function(){render(this.value);});}render(s.value||'2025-07');}
+
+const PASS="growth";
+function unlock(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';if(!window._i){window._i=1;try{renderAll();}catch(e){if(window.console)console.error(e);}}}
+function tryPass(v){if((v||'').trim().toLowerCase()===PASS){unlock();return true;}return false;}
+document.addEventListener('DOMContentLoaded',function(){var k=new URLSearchParams(location.search).get('k')||location.hash.replace('#','');if(tryPass(k))return;document.getElementById('lock').style.display='flex';document.getElementById('pwbtn').addEventListener('click',function(){if(!tryPass(document.getElementById('pw').value))document.getElementById('pwerr').style.display='block';});document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('pwbtn').click();});});
+</script></body></html>

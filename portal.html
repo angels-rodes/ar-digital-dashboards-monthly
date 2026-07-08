@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AR Digital · Dashboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--green:#235057;--green2:#2f6b73;--orange:#F28840;--yellow:#FFC229;--lgreen:#60BF88;--cream:#F5F2EC;--ink:#1c2b2b;--muted:#7a8781;--card:#ffffff;--line:#e6dfd1;--red:#d9614f;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.45}
+.wrap{max-width:1160px;margin:0 auto;padding:22px}
+/* logo */
+.logo{display:flex;align-items:center;gap:11px}
+.mono{width:42px;height:42px;border-radius:11px;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-1px}
+.logo .wm{font-weight:800;font-size:17px;color:var(--green);letter-spacing:.3px;line-height:1}
+.logo .wm small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.htitle{text-align:right}
+.htitle h1{font-size:19px;font-weight:700;color:var(--green)}
+.role{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 10px;border-radius:20px}
+.role.growth{background:var(--lgreen);color:#0e3d2a}.role.ceo{background:var(--green)}.role.operations{background:var(--orange)}.role.product{background:var(--yellow);color:#5a4300}
+a.logout{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:8px;margin-left:10px}
+a.logout:hover{color:var(--green);border-color:var(--green)}
+/* sections */
+.secttl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--green);margin:24px 0 14px}
+.secttl .bar{width:5px;height:20px;border-radius:3px;background:var(--orange)}
+.secttl small{font-weight:500;color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 1px 2px rgba(35,80,87,.04)}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi .v{font-size:25px;font-weight:800;color:var(--green);margin-top:6px;letter-spacing:-.5px}
+.kpi .d{font-size:12px;margin-top:5px;font-weight:600}
+.delta.up{color:#2e9e6b}.delta.down{color:var(--red)}.delta.flat{color:var(--muted)}
+.mtd{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
+.mtd .kpi .v{color:var(--orange)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(35,80,87,.04)}
+.card h3{font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px}
+.card h3 small{font-weight:500;color:var(--muted)}
+.chartbox{position:relative;height:250px}
+.insight{background:linear-gradient(135deg,#fff,#faf7f0);border:1px solid var(--line);border-left:4px solid var(--lgreen);border-radius:14px;padding:16px 18px;margin-top:18px}
+.insight h4{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--lgreen);margin-bottom:10px}
+.insight ul{margin:0;padding-left:0;list-style:none}
+.insight li{position:relative;padding-left:22px;margin-bottom:9px;font-size:13.5px;line-height:1.5}
+.insight li:last-child{margin-bottom:0}
+.insight li:before{content:'';position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.insight b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+th{text-align:right;padding:8px 9px;color:var(--muted);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 9px;text-align:right;border-bottom:1px solid #f0ebe0}
+tbody tr:hover{background:#faf7f0}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700}
+.pill.win{background:rgba(96,191,136,.2);color:#1f7a4f}.pill.watch{background:rgba(255,194,41,.25);color:#8a6b00}.pill.under{background:rgba(217,97,79,.18);color:var(--red)}
+.foot{color:var(--muted);font-size:11px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+.tablewrap{max-height:420px;overflow:auto}
+/* lock */
+#lock{display:none;position:fixed;inset:0;background:var(--cream);z-index:50;align-items:center;justify-content:center;flex-direction:column}
+.lockcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 32px;width:340px;text-align:center;box-shadow:0 8px 30px rgba(35,80,87,.10)}
+.lockcard .mono{margin:0 auto 16px;width:52px;height:52px;font-size:23px}
+.lockcard h2{font-size:16px;color:var(--green);font-weight:700;margin-bottom:4px}
+.lockcard p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.lockcard input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;outline:none;text-align:center}
+.lockcard input:focus{border-color:var(--green)}
+.lockcard button{width:100%;margin-top:11px;padding:11px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.lockcard button:hover{background:var(--green2)}
+#pwerr{display:none;color:var(--red);font-size:12px;margin-top:10px}
+.lockcard .hint{font-size:10.5px;color:var(--muted);margin-top:14px}
+#app{display:none}
+</style></head><body><div class="wrap" style="max-width:560px;margin-top:8vh">
+<div style="text-align:center;margin-bottom:26px"><div class="logo" style="justify-content:center"><div class="mono">ar</div><div class="wm">AR Digital<small>Ángeles Rodes</small></div></div></div>
+<div class="lockcard" style="width:100%;margin:0 auto">
+<div class="mono" style="margin:0 auto 16px;width:54px;height:54px;font-size:24px">ar</div>
+<h2 style="font-size:19px">Dashboard portal</h2>
+<p>Enter your access word to open your dashboard.</p>
+<input id="pw" type="password" placeholder="growth · ceo · operations · product · customer" autocomplete="off">
+<button id="go">Open my dashboard</button>
+<div id="err" style="display:none;color:var(--red);font-size:12px;margin-top:10px">Unknown access word. Try growth, ceo, operations, product or customer.</div>
+<div class="hint">Each dashboard is restricted to its own access word.</div>
+</div>
+<div class="foot" style="text-align:center">AR Digital · Ángeles Rodes — data as of July 2025. Access control is client-side (demo soft-gating).</div>
+</div>
+<script>
+var MAP={growth:'growth.html',ceo:'ceo.html',operations:'operations.html',product:'product.html',customer:'customer.html'};
+function go(){var v=(document.getElementById('pw').value||'').trim().toLowerCase();if(MAP[v]){location.href=MAP[v]+'?k='+v;}else{document.getElementById('err').style.display='block';}}
+document.getElementById('go').addEventListener('click',go);
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+</script></body></html>
